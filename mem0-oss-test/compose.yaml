@@ -1,0 +1,23 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: mem0-oss-db
+    environment:
+      POSTGRES_USER: mem0
+      POSTGRES_PASSWORD: mem0pass
+      POSTGRES_DB: mem0
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mem0"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    container_name: mem0-oss-app
+    env_file: .env
+    volumes:
+      - ./mem0_test.py:/app/mem0_test.py
+    depends_on:
+      db:
+        condition: service_healthy

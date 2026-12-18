@@ -1,0 +1,22 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and local data
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.sqlite*
+*.db
+*.log
+
+# Local notes and photos
+/init_task.md
+/*.jpg
+/*.jpeg
+.DS_Store

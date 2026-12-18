@@ -1,0 +1,8 @@
+services:
+  mem0-mcp:
+    build: .
+    container_name: mem0-mcp
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8081:8081"

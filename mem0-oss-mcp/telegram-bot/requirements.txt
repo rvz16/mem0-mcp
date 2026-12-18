@@ -1,0 +1,4 @@
+mcp>=1.12,<2
+openai>=1.40
+python-telegram-bot>=21,<23
+cryptography<45
